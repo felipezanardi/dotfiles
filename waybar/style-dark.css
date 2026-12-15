@@ -89,6 +89,8 @@ window#waybar {
 
 #custom-clock,
 #tray-drawer,
+#cpu,
+#memory,
 #pulseaudio {
     min-width: 12px;
     padding: 0px 4px;
@@ -107,4 +109,17 @@ window#waybar {
     color: @tx3;
     padding: 0px 2px 0px; /* testando ainda se uso 2 2 0 (quase ctz que não vou mudar) */
     font-size: 14px;
+}
+
+
+/* states */
+
+#memory.warning,
+#cpu.warning {
+    color: @ye;
+}
+
+#memory.critical,
+#cpu.critical {
+    color: @re;
 }

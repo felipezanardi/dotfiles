@@ -31,19 +31,21 @@
         //"mpd",
         //"idle_inhibitor",
         "custom/separator3",
-        "pulseaudio",
+        "cpu",
+        "custom/separator3",
+        "memory",
+        "custom/separator3",
         //"custom/separator3",
         //"network",
         //"power-profiles-daemon",
-        //"cpu",
-        //"memory",
         //"temperature",
         //"backlight",
         //"keyboard-state",
         //"sway/language",
         //"battery",
         //"battery#bat2",
-        //"custom/power"
+        //"custom/power",
+        "pulseaudio",
         "custom/separator2"
     ],
 
@@ -64,7 +66,8 @@
     "custom/clock": {
         //"timezone": "America/Sao_Paulo",
         "interval": 60,
-        "exec": "date +'%H:%M %p - %A, %b %d' | tr '[:upper:]' '[:lower:]'",
+        "exec": "date +'%H:%M - %A, %b %d' | tr '[:upper:]' '[:lower:]'",
+        //"exec": "date +'%H:%M %p - %A, %b %d' | tr '[:upper:]' '[:lower:]'",
         //"tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
     },
 
@@ -177,15 +180,31 @@
     },
 
 
-    // --- AAAA ------------------------------------------------
+    // --- Others ----------------------------------------------
 
+    // Cpu
     "cpu": {
-        "format": "{usage}% ",
-        "tooltip": false
+        "interval": 2,
+        "format": "cpu {usage:2}%", /* testar se fica ruim e se sem é distrativo */
+        "tooltip": false,
+        "states": {
+            "warning": 70,
+            "critical": 90
+        }
     },
+
+    // Memory
     "memory": {
-        "format": "{}% "
+        "interval": 5,
+        "format": "mem {percentage:2}%",
+        "format-alt": "mem {used:2.1f}G",
+        "tooltip": false,
+        "states": {
+            "warning": 70,
+            "critical": 90
+        }
     },
+
     "temperature": {
         // "thermal-zone": 2,
         // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
@@ -194,6 +213,7 @@
         "format": "{temperatureC}°C {icon}",
         "format-icons": ["󰉬", "", "󰉪"]
     },
+
     "backlight": {
         // "device": "acpi_video1",
         "format": "{percent}% {icon}",
@@ -261,7 +281,7 @@
         "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
         // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
     },
-    "custom/power": {
+    "custom/power": { // power fazer um grupo talvez para expandir com os botões, mas só no click
         "format" : "⏻ ",
 		"tooltip": false,
 		"menu": "on-click",
