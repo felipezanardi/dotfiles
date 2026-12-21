@@ -1,0 +1,55 @@
+// --- Miscellaneous ----------------------------
+
+prefer-no-csd
+
+spawn-at-startup "waybar"
+spawn-at-startup "wlsunset" "-l" "-22.5" "-L" "-51.3" "-t" "3000" "-T" "6500" "-d" "1800"
+
+// The path is formatted with strftime(3) to give you the screenshot date and time.
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+// environment {
+    // ???
+// }
+
+
+// cursor {
+    // ...
+// }
+
+
+overview {
+    // zoom 0.5 // I think 0.5 is the default
+    backdrop-color "#1C1B1A"
+
+    workspace-shadow {
+        // off
+    }
+}
+
+// xwayland-satellite {
+    // ???
+// }
+
+clipboard {
+    // Desativa a função do botão do meio (do scroll) de colar o que foi copiado
+    // disable-primary
+}
+
+hotkey-overlay {
+    skip-at-startup
+    hide-not-bound
+}
+
+config-notification {
+    // disable-failed
+}
+
+// Não entendi onde isso afeta
+blur {
+    // off
+    passes 3
+    offset 3
+    noise 0.02
+    saturation 1.5
+}

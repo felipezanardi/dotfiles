@@ -1,0 +1,78 @@
+// --- Layout -----------------------------------
+
+layout {
+    gaps 16
+
+    center-focused-column "never"
+    always-center-single-column
+
+    // Largura das colunas ao utilizar Mod+R
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    default-column-width { proportion 0.5; }
+
+    // Altura das colunas ao utilizar Mod+Ctrl+Shift+R
+    preset-window-heights {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        proportion 1.0
+    }
+
+    focus-ring {
+        off
+        // on
+        width 4
+        active-color "#3AA99F"      // cy-400
+        inactive-color "#403E3C"    // ui-3 (dark)
+    }
+
+    // If you enable the border, you probably want to disable the focus ring.
+    border {
+        // off
+        on
+        width 4
+        active-color "#3AA99F"      // cy-400
+        inactive-color "#403E3C"    // ui-3 (dark)
+        urgent-color "#D14D41"      // re-400
+    }
+
+    shadow {
+        off
+        // on
+    }
+
+    tab-indicator {
+        //off
+        on
+        hide-when-single-tab
+        //place-within-column
+
+        gap 6
+        width 4
+        length total-proportion=0.5
+        position "left"
+        gaps-between-tabs 6
+
+        active-color "#3AA99F"      // cy-400
+        inactive-color "#403E3C"    // ui-3 (dark)
+        urgent-color "#D14D41"      // re-400
+    }
+
+    insert-hint {
+        // off
+        on
+        color "#3AA99F80" // cy-400 (50% opacity)
+    }
+
+    struts {
+        // left 64
+        // right 64
+        // top 64
+        // bottom 64
+    }
+}

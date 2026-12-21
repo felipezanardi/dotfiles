@@ -34,7 +34,6 @@ window#waybar {
 #waybar > box {
     background-color: @bg;
     border-bottom: 4px solid @ui3;
-    margin: 0px 0px 4px 0px;
     min-height: 25px;
 }
 
@@ -91,7 +90,8 @@ window#waybar {
 #tray-drawer,
 #cpu,
 #memory,
-#pulseaudio {
+#pulseaudio,
+#custom-theme {
     min-width: 12px;
     padding: 0px 4px;
     margin: 0px 3px; /* tirar essa margem caso queira deixa os divisores mais próximos */

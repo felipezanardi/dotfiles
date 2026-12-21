@@ -1,0 +1,56 @@
+// --- Input ---------------------------------------------------
+
+input {
+    keyboard {
+
+        // Opções em 'man xkeyboard-config'.
+        // Caso esteja vazio, será aplicado o que está definido em 'localectl'.
+        xkb {
+            layout "br"
+            //layout "br(thinkpad)"
+
+            // Win+Space troca layout:
+            //options "grp:win_space_toggle"
+            //options "caps:super,ctrl:nocaps" // testar usar caps para outra coisa
+        }
+
+        repeat-delay 300
+        repeat-rate 30
+
+        numlock
+    }
+
+    touchpad {
+        // off
+        tap
+        // dwt
+        // dwtp
+        // drag false
+        // drag-lock
+        natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "two-finger"
+        // disabled-on-external-mouse
+    }
+
+    mouse {
+        // off
+        accel-speed 0.0
+        accel-profile "flat"
+    }
+
+    trackpoint {
+        // off
+        // natural-scroll
+        // accel-speed 0.2
+        // accel-profile "flat"
+        // scroll-method "on-button-down"
+        // scroll-button 273
+        // scroll-button-lock
+        // middle-emulation
+    }
+
+    // warp-mouse-to-focus
+    // focus-follows-mouse max-scroll-amount="0%"
+}
