@@ -42,3 +42,25 @@ output "HDMI-A-1" {
         // layout settings to override...
     }
 }
+
+output "eDP-1" {
+    // off
+    mode "1920x1080@59.999"
+    scale 1.25
+    transform "normal"
+    position x=0 y=0
+
+    focus-at-startup
+
+    hot-corners {
+        // off
+        // top-right
+        // top-left
+        // bottom-left
+        bottom-right
+    }
+
+    layout {
+        // layout settings to override...
+    }
+}

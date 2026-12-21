@@ -46,23 +46,25 @@
         //"battery#bat2",
         //"custom/power",
         "pulseaudio",
+        "custom/separator3",
+        "custom/theme",
         "custom/separator2"
     ],
 
     // Modules Configuration
     "niri/workspaces": {
         "format": "{index}",
-        "enable-bar-scroll": true // pq não funcionaaa???
+        "enable-bar-scroll": true // testar na .16+
     },
 
-    "clock": {
-        //"timezone": "America/Sao_Paulo",
-        "interval": 60,
-        "format": "{:%H:%M | %A, %b %d}",
-        //"tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "format-alt": "{:%Y-%m-%d}"
+    "custom/theme": {
+        "exec": "~/.config/waybar/scripts/theme.sh",
+        "on-click": "~/.config/waybar/scripts/theme.sh toggle",
+        "signal": 8,
+        "tooltip": false
     },
 
+    // Clock
     "custom/clock": {
         //"timezone": "America/Sao_Paulo",
         "interval": 60,
@@ -185,7 +187,7 @@
     // Cpu
     "cpu": {
         "interval": 2,
-        "format": "cpu {usage:2}%", /* testar se fica ruim e se sem é distrativo */
+        "format": "cpu {usage:02}%", /* testar se fica ruim e se sem é distrativo */
         "tooltip": false,
         "states": {
             "warning": 70,
@@ -196,7 +198,7 @@
     // Memory
     "memory": {
         "interval": 5,
-        "format": "mem {percentage:2}%",
+        "format": "mem {percentage:02}%",
         "format-alt": "mem {used:2.1f}G",
         "tooltip": false,
         "states": {

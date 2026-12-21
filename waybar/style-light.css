@@ -34,7 +34,6 @@ window#waybar {
 #waybar > box {
 background-color: @bg;
 border-bottom: 4px solid @ui3;
-margin: 0px 0px 4px 0px;
 min-height: 25px;
 }
 
