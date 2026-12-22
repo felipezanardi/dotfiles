@@ -1,5 +1,6 @@
-// --- Window Rules -----------------------------
+// === Window Rules =============================
 
+// --- Open maximized ---------------------------
 window-rule {
     match app-id="firefox"
 

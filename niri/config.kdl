@@ -1,4 +1,4 @@
-// --- Niri config main file --------------------
+// === Niri config main file ====================
 
 // "/-" comments out the following node.
 // https://niri-wm.github.io/niri/Configuration:-Introduction
@@ -9,19 +9,8 @@ include "binds.kdl"
 include "layout.kdl"
 include "misc.kdl"
 include "window-rules.kdl"
+include "layer-rules.kdl"
+include "animations.kdl"
 
-
-
-// Animation settings.
-// The wiki explains how to configure individual animations:
-// https://niri-wm.github.io/niri/Configuration:-Animations
-animations {
-    // Uncomment to turn off all animations.
-    // off
-
-    // Slow down all animations by this factor. Values below 1 speed them up instead.
-    // slowdown 3.0
-}
-
-// DMS Include Configs
+// DMS Include Configs (to remove)
 include "dms/windowrules.kdl"

@@ -1,0 +1,11 @@
+// === Layer Rules ==============================
+// See namespaces with 'niri msg layers'
+
+// I don't pretend using it but made an example:
+/-layer-rule {
+    match namespace="waybar"
+    opacity 0.5
+    background-effect {
+        blur true
+    }
+}

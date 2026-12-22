@@ -1,8 +1,9 @@
-// --- Miscellaneous ----------------------------
+// === Miscellaneous ============================
 
 prefer-no-csd
 
-//spawn-at-startup "waybar"
+// --- Autostart ----------------------
+spawn-at-startup "waybar"
 spawn-at-startup "wlsunset" "-l" "-22.5" "-L" "-51.3" "-t" "3000" "-T" "6500" "-d" "1800"
 
 // The path is formatted with strftime(3) to give you the screenshot date and time.
@@ -12,11 +13,9 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
     // ???
 // }
 
-
 // cursor {
     // ...
 // }
-
 
 overview {
     // zoom 0.5 // I think 0.5 is the default
@@ -45,11 +44,10 @@ config-notification {
     // disable-failed
 }
 
-// Não entendi onde isso afeta
 blur {
-    // off
-    passes 3
-    offset 3
-    noise 0.02
+    off
+    passes 1   // o quão borrado vc quer
+    offset 3.0 // não entendi a diferença
+    noise 0
     saturation 1.5
 }

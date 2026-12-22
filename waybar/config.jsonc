@@ -1,7 +1,8 @@
 // To-do's:
 // - Usar include em bar config seria útil?
 
-// Bar Config (revisar no final de tudo?)
+// === Bar Config ==============================================
+
 {
     "layer": "top",
     "position": "top",
@@ -13,10 +14,10 @@
 
     // Modules
     "modules-left": [
-        "niri/workspaces",
+        "niri/workspaces"
         //"sway/mode",
         //"sway/scratchpad",
-        "custom/media"
+        //"custom/media"
     ],
 
     "modules-center": [
@@ -48,6 +49,8 @@
         "pulseaudio",
         "custom/separator3",
         "custom/theme",
+        "custom/separator3",
+        "custom/night",
         "custom/separator2"
     ],
 
@@ -108,16 +111,7 @@
             "unlocked": ""
         }
     },
-    //"sway/mode": {
-    //    "format": "<span style=\"italic\">{}</span>"
-    //},
-    //"sway/scratchpad": {
-    //    "format": "{icon} {count}",
-    //    "show-empty": false,
-    //    "format-icons": ["", ""],
-    //    "tooltip": true,
-    //    "tooltip-format": "{app}: {title}"
-    //},
+
     "mpd": {
         "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
         "format-disconnected": "Disconnected ",
@@ -261,7 +255,7 @@
         "format-alt": "{ifname}: {ipaddr}/{cidr}"
     },
 
-    // Audio (talvez fazer para microfone, o melhor seria em um menu né)
+    // --- Audio --- (talvez fazer para microfone, o melhor seria em um menu né)
     "pulseaudio": {
         "scroll-step": 5,
         "format": "vol {volume}%",
@@ -283,6 +277,16 @@
         "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
         // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
     },
+
+    // --- Night Light -----------------------------------------
+    "custom/night": {
+        "exec": "~/.config/waybar/scripts/night.sh",
+        "on-click": "~/.config/waybar/scripts/night.sh toggle",
+        "return-type": "json",
+        "signal": 9,
+        "tooltip": true
+    },
+
     "custom/power": { // power fazer um grupo talvez para expandir com os botões, mas só no click
         "format" : "⏻ ",
 		"tooltip": false,

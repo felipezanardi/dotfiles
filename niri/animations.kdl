@@ -1,0 +1,11 @@
+// === Animations ===============================
+
+// I like the defaults
+
+animations {
+    // Turn off ALL animations:
+    // off
+
+    // Slow down all animations by this factor. Values below 1 speed them up instead.
+    // slowdown 3.0
+}

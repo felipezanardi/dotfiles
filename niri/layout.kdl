@@ -1,7 +1,9 @@
-// --- Layout -----------------------------------
+// === Layout ===================================
 
 layout {
     gaps 16
+
+    background-color "#1C1B1A"
 
     center-focused-column "never"
     always-center-single-column

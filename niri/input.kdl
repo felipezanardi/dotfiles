@@ -1,4 +1,4 @@
-// --- Input ---------------------------------------------------
+// === Input ====================================
 
 input {
     keyboard {
@@ -22,15 +22,18 @@ input {
 
     touchpad {
         // off
-        tap
-        // dwt
-        // dwtp
-        // drag false
-        // drag-lock
         natural-scroll
-        // accel-speed 0.2
-        // accel-profile "flat"
-        // scroll-method "two-finger"
+        scroll-factor 0.5
+
+        accel-speed 0.0
+        accel-profile "adaptive"
+        scroll-method "two-finger" // 'edge' is also good!
+
+        tap           // tap-to-click
+        // dwt        // disable-when-typing
+        // dwtp       // disable-when-trackpointing
+        // drag false // disable tap-and-drag
+        // drag-lock  // lifting the finger off for a short time while dragging will not drop the dragged item
         // disabled-on-external-mouse
     }
 
@@ -43,12 +46,9 @@ input {
     trackpoint {
         // off
         // natural-scroll
-        // accel-speed 0.2
-        // accel-profile "flat"
-        // scroll-method "on-button-down"
-        // scroll-button 273
-        // scroll-button-lock
-        // middle-emulation
+
+        accel-speed -0.3         // -0.3 or -0.2 i think is good
+        accel-profile "adaptive" // adaptive or flat
     }
 
     // warp-mouse-to-focus
