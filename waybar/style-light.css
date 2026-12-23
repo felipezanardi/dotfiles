@@ -1,4 +1,4 @@
-/* Base colors */
+/* Base colors (flexoki) */
 @define-color bg #FFFCF0;
 @define-color bg2 #F2F0E5;
 
@@ -12,8 +12,13 @@
 
 /* Accent colors - 600 */
 @define-color re #AF3029;
+@define-color or #BC5215;
 @define-color ye #AD8301;
+@define-color gr #66800B;
 @define-color cy #24837B;
+@define-color bl #205EA6;
+@define-color pu #5E409D;
+@define-color ma #A02F6F;
 
 
 * {
@@ -32,9 +37,9 @@ window#waybar {
 }
 
 #waybar > box {
-background-color: @bg;
-border-bottom: 4px solid @ui3;
-min-height: 25px;
+    background-color: @bg;
+    border-bottom: 4px solid @ui3;
+    min-height: 25px;
 }
 
 .modules-left {
@@ -42,64 +47,69 @@ min-height: 25px;
 }
 
 .modules-right {
-    margin-right: 4px;
+    margin-right: 2px;
 }
 
 #workspaces {
-margin: 0px; /* cpa redundante pode tirar, mas só ver isso quando acabar */
+    margin: 0px; /* cpa redundante pode tirar, mas só ver isso quando acabar */
 }
 
 #workspaces button {
-all: initial;
+    all: initial;
 
-color: @tx;
-background-color: transparent;
+    color: @tx;
+    background-color: transparent;
 
-padding: 0px 4px;
-margin: 4px 2px;
-min-width: 10px;
-font-weight: 900;
+    padding: 0px 4px;
+    margin: 4px 2px;
+    min-width: 10px;
+    font-weight: 900;
 
-transition:
-opacity 150ms ease,
-background-color 150ms ease-in-out,
-color 150ms ease-in-out;
+    transition:
+        opacity 150ms ease,
+        background-color 150ms ease-in-out,
+        color 150ms ease-in-out;
 }
 
 #workspaces button:hover:not(.focused) {
-opacity: 0.4;
+    opacity: 0.4;
 }
 
 #workspaces button.empty {
-opacity: 0.6;
+    opacity: 0.6;
 }
 
 #workspaces button.focused {
-background-color: @cy;
+    background-color: @cy;
 }
 
 #workspaces button.focused label {
-color: @bg;
+    color: @bg;
 }
 
 #workspaces button.urgent {
-background-color: @re;
+    background-color: @re;
 }
 
-#custom-clock,
-#tray-drawer,
+#custom-theme,
+#custom-more-toggle,
 #cpu,
 #memory,
+#custom-night,
+#custom-clock,
+#tray-drawer,
+#bluetooth,
+#backlight,
+#network,
 #pulseaudio,
-#custom-theme,
-#custom-night {
-min-width: 12px;
-padding: 0px 4px;
-margin: 0px 3px; /* tirar essa margem caso queira deixa os divisores mais próximos */
+#battery {
+    min-width: 12px;
+    padding: 0px 4px;
+    margin: 0px 3px; /* tirar essa margem caso queira deixa os divisores mais próximos */
 }
 
 #tray {
-margin-right: 9px; /* esse valor é padding dos divisores + padding e margem dos módulos */
+    margin-right: 9px; /* esse valor é padding dos divisores + padding e margem dos módulos */
 }
 
 #custom-separator5,
@@ -107,20 +117,32 @@ margin-right: 9px; /* esse valor é padding dos divisores + padding e margem dos
 #custom-separator3,
 #custom-separator2,
 #custom-separator {
-color: @tx3;
-padding: 0px 2px 0px; /* testando ainda se uso 2 2 0 (quase ctz que não vou mudar) */
-font-size: 14px;
+    color: @tx3;
+    padding: 0px 2px 0px; /* testando ainda se uso 2 2 0 (quase ctz que não vou mudar) */
+    font-size: 14px;
 }
 
 
 /* states */
 
 #memory.warning,
-#cpu.warning {
-color: @ye;
+#cpu.warning,
+#battery.warning:not(.charging):not(.plugged) { /* Mantém verde/azul se plugar o carregador com bateria baixa */
+    color: @ye;
 }
 
 #memory.critical,
-#cpu.critical {
-color: @re;
+#cpu.critical,
+#battery.critical:not(.charging):not(.plugged) {
+    color: @re;
 }
+
+#battery.charging {
+    color: @gr;
+}
+
+#battery.plugged,
+#battery.full {
+    color: @bl;
+}
+

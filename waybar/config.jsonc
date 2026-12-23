@@ -1,6 +1,3 @@
-// To-do's:
-// - Usar include em bar config seria útil?
-
 // === Bar Config ==============================================
 
 {
@@ -14,9 +11,12 @@
 
     // Modules
     "modules-left": [
-        "niri/workspaces"
-        //"sway/mode",
-        //"sway/scratchpad",
+        "niri/workspaces",
+        "custom/separator",
+        "custom/theme",
+        "custom/separator3",
+        "group/more-drawer",
+        "custom/separator2"
         //"custom/media"
     ],
 
@@ -27,56 +27,74 @@
     ],
 
     "modules-right": [
-        "custom/separator",
-        "group/tray-drawer",
         //"mpd",
         //"idle_inhibitor",
-        "custom/separator3",
-        "cpu",
-        "custom/separator3",
-        "memory",
-        "custom/separator3",
-        //"custom/separator3",
-        //"network",
         //"power-profiles-daemon",
         //"temperature",
-        //"backlight",
-        //"keyboard-state",
-        //"sway/language",
-        //"battery",
-        //"battery#bat2",
         //"custom/power",
+        
+        "custom/separator",
+        "group/tray-drawer",
+        "custom/separator3",
+        "bluetooth",
+        "custom/separator3",
+        "backlight",
+        "custom/separator3",
+        "network",
+        "custom/separator3",
         "pulseaudio",
         "custom/separator3",
-        "custom/theme",
-        "custom/separator3",
-        "custom/night",
+        "battery",
         "custom/separator2"
     ],
 
-    // Modules Configuration
+
+    // === Modules Configuration ===============================
+    
+    // --- Workspaces ------------------------------------------
     "niri/workspaces": {
         "format": "{index}",
         "enable-bar-scroll": true // testar na .16+
     },
+    
+    
+    // --- More Group ------------------------------------------
 
-    "custom/theme": {
-        "exec": "~/.config/waybar/scripts/theme.sh",
-        "on-click": "~/.config/waybar/scripts/theme.sh toggle",
-        "signal": 8,
+    // Group
+    "group/more-drawer": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/more-toggle",
+            "custom/separator3",
+            "cpu",
+            "custom/separator3",
+            "memory",
+            "custom/separator3",
+            "custom/night"
+        ],
+        "drawer": {
+            "transition-duration": 250,
+            "transition-left-to-right": true,
+            "click-to-reveal": true
+        }
+    },
+    
+    // More toggle button
+    "custom/more-toggle": {
+        "format": "more",
         "tooltip": false
     },
 
-    // Clock
+
+    // --- Clock -----------------------------------------------
     "custom/clock": {
-        //"timezone": "America/Sao_Paulo",
-        "interval": 60,
-        "exec": "date +'%H:%M - %A, %b %d' | tr '[:upper:]' '[:lower:]'",
-        //"exec": "date +'%H:%M %p - %A, %b %d' | tr '[:upper:]' '[:lower:]'",
-        //"tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        // "timezone": "America/Sao_Paulo",
+        "interval": 10,
+        "exec": "date +'%H:%M - %A, %b %d' | tr '[:upper:]' '[:lower:]'"
+        //"tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>" // wont work
     },
 
-    // Separators
+    // --- Separators ------------------------------------------
     "custom/separator": {
         "format": "[",
         "tooltip": false
@@ -102,16 +120,15 @@
         "tooltip": false
     },
 
-    "keyboard-state": {
-        "numlock": true,
-        "capslock": true,
-        "format": "{name} {icon}",
-        "format-icons": {
-            "locked": "",
-            "unlocked": ""
-        }
+    // --- Theme Switch ----------------------------------------
+    "custom/theme": {
+        "exec": "~/.config/waybar/scripts/theme.sh",
+        "on-click": "~/.config/waybar/scripts/theme.sh toggle",
+        "signal": 8,
+        "tooltip": false
     },
-
+    
+    // To-do: Media
     "mpd": {
         "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
         "format-disconnected": "Disconnected ",
@@ -159,16 +176,16 @@
         "drawer": {
             "transition-duration": 250,
             "transition-left-to-right": false,
-            "click-to-reveal": false,
+            "click-to-reveal": false
         }
     },
-
+    
     // Tray
     "custom/tray-toggle": {
         "format": "tray",
         "tooltip": false
     },
-
+    
     // Hidden Tray
     "tray": {
         "spacing": 5,
@@ -176,12 +193,22 @@
     },
 
 
-    // --- Others ----------------------------------------------
+    // --- Bluetooth -------------------------------------------
+    "bluetooth": {
+        "format": "bt <span style='italic' weight='900'>{status}</span>",
+        "format-disabled": "bt <span style='italic' weight='900'>off</span>", // {status} would be 'disabled'
+        
+        "on-click-middle": "rfkill toggle bluetooth",
+        
+        "tooltip-format": "[ bluetooth: {status} ]",
+        "tooltip-format-on": "[ bluetooth: {status} ({num_connections}) ]",
+        "tooltip-format-connected": "[ bluetooth: {status} ({num_connections}) ]"
+    },
 
-    // Cpu
+    // --- Cpu -------------------------------------------------
     "cpu": {
         "interval": 2,
-        "format": "cpu {usage:02}%", /* testar se fica ruim e se sem é distrativo */
+        "format": "cpu {usage:02}%",
         "tooltip": false,
         "states": {
             "warning": 70,
@@ -189,7 +216,7 @@
         }
     },
 
-    // Memory
+    // --- Memory ----------------------------------------------
     "memory": {
         "interval": 5,
         "format": "mem {percentage:02}%",
@@ -201,6 +228,7 @@
         }
     },
 
+    // To-do: temperature
     "temperature": {
         // "thermal-zone": 2,
         // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
@@ -210,30 +238,28 @@
         "format-icons": ["󰉬", "", "󰉪"]
     },
 
+    // --- Backlight (monitor brightness) ----------------------
     "backlight": {
-        // "device": "acpi_video1",
-        "format": "{percent}% {icon}",
-        "format-icons": ["", "", "", "", "", "", "", "", ""],
-        "min-brightness": 1
+        "device": "intel_backlight", // check 'ls /sys/class/backlight/'
+        "format": "br {percent}%",
+        "tooltip-format": "[ brightness {percent}% ]",
+        "scroll-step": 5.0
     },
+    
+    // --- Battery ---------------------------------------------
+    // To-do: notifications (see on wiki)
     "battery": {
+        "format": "bat {capacity}%",
+        "format-time": "{H}h{M}m",
+        "tooltip-format": "[ {timeTo} ]",
+        
         "states": {
-            // "good": 95,
             "warning": 30,
             "critical": 15
-        },
-        "format": "{capacity}% {icon}",
-        "format-full": "{capacity}% {icon}",
-        "format-charging": "{capacity}% 󰃨",
-        "format-plugged": "{capacity}% ",
-        "format-alt": "{time} {icon}",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
-        "format-icons": ["", "", "", "", ""]
+        }
     },
-    "battery#bat2": {
-        "bat": "BAT2"
-    },
+    
+    // To-do (or remove):
     "power-profiles-daemon": {
       "format": "{icon}",
       "tooltip-format": "Power profile: {profile}\nCPU driver: {cpu_driver}\nPlatform driver: {platform_driver}",
@@ -245,26 +271,32 @@
         "power-saver": ""
       }
     },
+    
+    // --- Network ---------------------------------------------
     "network": {
-        // "interface": "wlp2*", // (Optional) To force the use of this interface
-        "format-wifi": "{essid} ({signalStrength}%) ",
-        "format-ethernet": "{ipaddr}/{cidr} 󰊗",
-        "tooltip-format": "{ifname} via {gwaddr} 󰊗",
-        "format-linked": "{ifname} (No IP) 󰊗",
-        "format-disconnected": "Disconnected ⚠",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+        "format-ethernet": "eth <span style='italic' weight='900'>on</span>",
+        "format-wifi": "net {signalStrength}%",
+        "format-disconnected": "eth <span style='italic' weight='900'>off</span>",
+        
+        "interval": 30,
+        
+        "tooltip-format": "[ {essid} ]"
     },
 
-    // --- Audio --- (talvez fazer para microfone, o melhor seria em um menu né)
+    // --- Audio -----------------------------------------------
+    // (talvez fazer para microfone, o melhor seria em um menu né)
     "pulseaudio": {
         "scroll-step": 5,
         "format": "vol {volume}%",
         "format-muted": "vol <span style='italic' weight='900'>muted</span>",
 
+        "tooltip-format": "[ {desc} ]",
+
         "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         //"on-click": "pavucontrol", /* fazer algo aqui */
     },
 
+    // To-do: media
     "custom/media": {
         "format": "{icon} {text}",
         "return-type": "json",
@@ -286,17 +318,19 @@
         "signal": 9,
         "tooltip": true
     },
-
+    
+    // to-do or remove:
     "custom/power": { // power fazer um grupo talvez para expandir com os botões, mas só no click
         "format" : "⏻ ",
-		"tooltip": false,
-		"menu": "on-click",
-		"menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
-		"menu-actions": {
-			"shutdown": "shutdown",
-			"reboot": "reboot",
-			"suspend": "systemctl suspend",
-			"hibernate": "systemctl hibernate"
-		}
+	"tooltip": false,
+	"menu": "on-click",
+	"menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
+	"menu-actions": {
+		"shutdown": "shutdown",
+		"reboot": "reboot",
+		"suspend": "systemctl suspend",
+		"hibernate": "systemctl hibernate"
+	}
     }
 }
+

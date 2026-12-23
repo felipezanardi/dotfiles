@@ -1,4 +1,4 @@
-/* Base colors */
+/* Base colors (flexoki) */
 @define-color bg #100F0F;
 @define-color bg2 #1C1B1A;
 
@@ -12,8 +12,13 @@
 
 /* Accent colors - 400 */
 @define-color re #D14D41;
+@define-color or #DA702C;
 @define-color ye #D0A215;
+@define-color gr #879A39;
 @define-color cy #3AA99F;
+@define-color bl #4385BE;
+@define-color pu #8B7EC8;
+@define-color ma #CE5D97;
 
 
 * {
@@ -42,7 +47,7 @@ window#waybar {
 }
 
 .modules-right {
-    margin-right: 4px;
+    margin-right: 2px;
 }
 
 #workspaces {
@@ -86,13 +91,18 @@ window#waybar {
     background-color: @re;
 }
 
-#custom-clock,
-#tray-drawer,
+#custom-theme,
+#custom-more-toggle,
 #cpu,
 #memory,
+#custom-night,
+#custom-clock,
+#tray-drawer,
+#bluetooth,
+#backlight,
+#network,
 #pulseaudio,
-#custom-theme,
-#custom-night {
+#battery {
     min-width: 12px;
     padding: 0px 4px;
     margin: 0px 3px; /* tirar essa margem caso queira deixa os divisores mais próximos */
@@ -116,11 +126,23 @@ window#waybar {
 /* states */
 
 #memory.warning,
-#cpu.warning {
+#cpu.warning,
+#battery.warning:not(.charging):not(.plugged) { /* Mantém verde/azul se plugar o carregador com bateria baixa */
     color: @ye;
 }
 
 #memory.critical,
-#cpu.critical {
+#cpu.critical,
+#battery.critical:not(.charging):not(.plugged) {
     color: @re;
 }
+
+#battery.charging {
+    color: @gr;
+}
+
+#battery.plugged,
+#battery.full {
+    color: @bl;
+}
+
