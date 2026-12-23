@@ -1,13 +1,17 @@
 // === Input ====================================
 
+// Some flags **I** use:
+//      '//--' -> remove on desktop (and keep it on laptop)
+//      '//**' -> remove on laptop (and keep it on desktop)
+
 input {
     keyboard {
 
         // Opções em 'man xkeyboard-config'.
         // Caso esteja vazio, será aplicado o que está definido em 'localectl'.
         xkb {
-            layout "br"
-            //layout "br(thinkpad)"
+            layout "br"             //**
+            //layout "br(thinkpad)" //--
 
             // Win+Space troca layout:
             //options "grp:win_space_toggle"

@@ -4,7 +4,7 @@ prefer-no-csd
 
 // --- Autostart ----------------------
 spawn-at-startup "waybar"
-spawn-at-startup "wlsunset" "-l" "-22.5" "-L" "-51.3" "-t" "3000" "-T" "6500" "-d" "1800"
+spawn-at-startup "wlsunset" "-l" "-22.5" "-L" "-51.3" "-t" "3000" "-T" "6500"
 
 // The path is formatted with strftime(3) to give you the screenshot date and time.
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
