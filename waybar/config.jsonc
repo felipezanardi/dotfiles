@@ -1,5 +1,9 @@
 // === Bar Config ==============================================
 
+// Some flags **I** use:
+//      '//--' -> remove on desktop (and keep it on laptop)
+//      '//**' -> remove on laptop (and keep it on desktop)
+
 {
     "layer": "top",
     "position": "top",
@@ -16,8 +20,10 @@
         "custom/theme",
         "custom/separator3",
         "group/more-drawer",
+        "custom/separator2",
+        "custom/separator",
+        "mpris",
         "custom/separator2"
-        //"custom/media"
     ],
 
     "modules-center": [
@@ -27,24 +33,18 @@
     ],
 
     "modules-right": [
-        //"mpd",
-        //"idle_inhibitor",
-        //"power-profiles-daemon",
-        //"temperature",
-        //"custom/power",
-        
         "custom/separator",
         "group/tray-drawer",
-        "custom/separator3",
-        "bluetooth",
-        "custom/separator3",
-        "backlight",
+        "custom/separator3",    //--
+        "bluetooth",            //--
+        "custom/separator3",    //--
+        "backlight",            //--
         "custom/separator3",
         "network",
         "custom/separator3",
         "pulseaudio",
-        "custom/separator3",
-        "battery",
+        "custom/separator3",    //--
+        "battery",              //--
         "custom/separator2"
     ],
 
@@ -54,7 +54,7 @@
     // --- Workspaces ------------------------------------------
     "niri/workspaces": {
         "format": "{index}",
-        "enable-bar-scroll": true // testar na .16+
+        "enable-bar-scroll": true
     },
     
     
@@ -86,6 +86,60 @@
     },
 
 
+    // --- Cpu -------------------------------------------------
+    "cpu": {
+        "interval": 2,
+        "format": "cpu {usage:02}%",
+        "tooltip": false,
+        "states": {
+            "warning": 70,
+            "critical": 90
+        }
+    },
+
+
+    // --- Memory ----------------------------------------------
+    "memory": {
+        "interval": 5,
+        "format": "mem {percentage:02}%",
+        "format-alt": "mem {used:2.1f}G",
+        "tooltip": false,
+        "states": {
+            "warning": 70,
+            "critical": 90
+        }
+    },
+
+
+    // --- Night Light -----------------------------------------
+    "custom/night": {
+        "exec": "~/.config/waybar/scripts/night.sh",
+        "on-click": "~/.config/waybar/scripts/night.sh toggle",
+        "return-type": "json",
+        "signal": 9,
+        "tooltip": true
+    },
+
+
+    // --- Media Playing ---------------------------------------
+    "mpris": {
+        //"player": "spotify", // comment to be automatic
+        "ignored-players": ["firefox"],
+        "format": "{dynamic}",
+
+        "dynamic-order": ["artist", "title"],
+        "dynamic-importance-order": ["title", "artist"],
+
+        "dynamic-len": 30,  // x+y <= dynamic_len (27-30 is good i think)
+        "artist-len": 12,   // x
+        "title-len": 18,    // y
+
+        "tooltip-format-playing": "[ {player} playing ]",
+        "tooltip-format-paused": "[ {player} paused ]",
+        "tooltip-format-stopped": "[ {player} stopped ]"
+    },
+
+
     // --- Clock -----------------------------------------------
     "custom/clock": {
         // "timezone": "America/Sao_Paulo",
@@ -93,6 +147,109 @@
         "exec": "date +'%H:%M - %A, %b %d' | tr '[:upper:]' '[:lower:]'"
         //"tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>" // wont work
     },
+
+
+    // --- Tray Config -----------------------------------------
+
+    // Group
+    "group/tray-drawer": {
+        "orientation": "inherit",
+        "modules": [
+            "custom/tray-toggle",
+            "tray"
+        ],
+        "drawer": {
+            "transition-duration": 250,
+            "transition-left-to-right": false,
+            "click-to-reveal": false
+        }
+    },
+
+    // Tray
+    "custom/tray-toggle": {
+        "format": "tray",
+        "tooltip": false
+    },
+
+    // Hidden Tray
+    "tray": {
+        "icon-size": 15,
+        "spacing": 5,
+        "show-passive-items": true
+    },
+
+
+    // --- Theme Switch ----------------------------------------
+    "custom/theme": {
+        "exec": "~/.config/waybar/scripts/theme.sh",
+        "on-click": "~/.config/waybar/scripts/theme.sh toggle",
+        "signal": 8,
+        "tooltip": false
+    },
+
+
+    // --- Bluetooth -------------------------------------------
+    "bluetooth": {
+        "format": "bt <span style='italic' weight='900'>{status}</span>",
+        "format-disabled": "bt <span style='italic' weight='900'>off</span>", // {status} would be 'disabled'
+
+        "on-click-middle": "rfkill toggle bluetooth",
+
+        "tooltip-format": "[ bluetooth: {status} ]",
+        "tooltip-format-on": "[ bluetooth: {status} ({num_connections}) ]",
+        "tooltip-format-connected": "[ bluetooth: {status} ({num_connections}) ]"
+    },
+
+
+    // --- Backlight (monitor brightness) ----------------------
+    "backlight": {
+        "device": "intel_backlight", // check 'ls /sys/class/backlight/'
+        "format": "br {percent}%",
+        "tooltip-format": "[ brightness {percent}% ]",
+        "scroll-step": 5.0
+    },
+
+
+    // --- Battery ---------------------------------------------
+    // To-do: notifications (see on wiki)
+    "battery": {
+        "format": "bat {capacity}%",
+        "format-time": "{H}h{M}m",
+        "tooltip-format": "[ {timeTo} ]",
+
+        "states": {
+            "warning": 30,
+            "critical": 15
+        }
+    },
+
+
+    // --- Network ---------------------------------------------
+    "network": {
+        "format-ethernet": "eth <span style='italic' weight='900'>on</span>",
+        "format-wifi": "net {signalStrength}%",
+        "format-disconnected": "eth <span style='italic' weight='900'>off</span>",
+
+        "interval": 30,
+
+        "tooltip-format": "[ {essid} ]",
+        "tooltip-format-ethernet": "[ ethernet ]"
+    },
+
+
+    // --- Audio -----------------------------------------------
+    // (para microfone talvez fazer em um menu)
+    "pulseaudio": {
+        "scroll-step": 5,
+        "format": "vol {volume}%",
+        "format-muted": "vol <span style='italic' weight='900'>muted</span>",
+
+        "tooltip-format": "[ {desc} ]",
+
+        "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        //"on-click": "pavucontrol", /* fazer algo aqui */
+    },
+
 
     // --- Separators ------------------------------------------
     "custom/separator": {
@@ -118,219 +275,6 @@
     "custom/separator5": {
         "format": "|",
         "tooltip": false
-    },
-
-    // --- Theme Switch ----------------------------------------
-    "custom/theme": {
-        "exec": "~/.config/waybar/scripts/theme.sh",
-        "on-click": "~/.config/waybar/scripts/theme.sh toggle",
-        "signal": 8,
-        "tooltip": false
-    },
-    
-    // To-do: Media
-    "mpd": {
-        "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
-        "format-disconnected": "Disconnected ",
-        "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
-        "unknown-tag": "N/A",
-        "interval": 5,
-        "consume-icons": {
-            "on": " "
-        },
-        "random-icons": {
-            "off": "<span color=\"#f53c3c\"></span> ",
-            "on": " "
-        },
-        "repeat-icons": {
-            "on": " "
-        },
-        "single-icons": {
-            "on": "1 "
-        },
-        "state-icons": {
-            "paused": "",
-            "playing": ""
-        },
-        "tooltip-format": "MPD (connected)",
-        "tooltip-format-disconnected": "MPD (disconnected)"
-    },
-    "idle_inhibitor": {
-        "format": "{icon}",
-        "format-icons": {
-            "activated": "",
-            "deactivated": ""
-        }
-    },
-
-
-    // --- Tray Config -----------------------------------------
-
-    // Group
-    "group/tray-drawer": {
-        "orientation": "inherit",
-        "modules": [
-            "custom/tray-toggle",
-            "tray"
-        ],
-        "drawer": {
-            "transition-duration": 250,
-            "transition-left-to-right": false,
-            "click-to-reveal": false
-        }
-    },
-    
-    // Tray
-    "custom/tray-toggle": {
-        "format": "tray",
-        "tooltip": false
-    },
-    
-    // Hidden Tray
-    "tray": {
-        "spacing": 5,
-        "show-passive-items": true
-    },
-
-
-    // --- Bluetooth -------------------------------------------
-    "bluetooth": {
-        "format": "bt <span style='italic' weight='900'>{status}</span>",
-        "format-disabled": "bt <span style='italic' weight='900'>off</span>", // {status} would be 'disabled'
-        
-        "on-click-middle": "rfkill toggle bluetooth",
-        
-        "tooltip-format": "[ bluetooth: {status} ]",
-        "tooltip-format-on": "[ bluetooth: {status} ({num_connections}) ]",
-        "tooltip-format-connected": "[ bluetooth: {status} ({num_connections}) ]"
-    },
-
-    // --- Cpu -------------------------------------------------
-    "cpu": {
-        "interval": 2,
-        "format": "cpu {usage:02}%",
-        "tooltip": false,
-        "states": {
-            "warning": 70,
-            "critical": 90
-        }
-    },
-
-    // --- Memory ----------------------------------------------
-    "memory": {
-        "interval": 5,
-        "format": "mem {percentage:02}%",
-        "format-alt": "mem {used:2.1f}G",
-        "tooltip": false,
-        "states": {
-            "warning": 70,
-            "critical": 90
-        }
-    },
-
-    // To-do: temperature
-    "temperature": {
-        // "thermal-zone": 2,
-        // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
-        "critical-threshold": 80,
-        // "format-critical": "{temperatureC}°C {icon}",
-        "format": "{temperatureC}°C {icon}",
-        "format-icons": ["󰉬", "", "󰉪"]
-    },
-
-    // --- Backlight (monitor brightness) ----------------------
-    "backlight": {
-        "device": "intel_backlight", // check 'ls /sys/class/backlight/'
-        "format": "br {percent}%",
-        "tooltip-format": "[ brightness {percent}% ]",
-        "scroll-step": 5.0
-    },
-    
-    // --- Battery ---------------------------------------------
-    // To-do: notifications (see on wiki)
-    "battery": {
-        "format": "bat {capacity}%",
-        "format-time": "{H}h{M}m",
-        "tooltip-format": "[ {timeTo} ]",
-        
-        "states": {
-            "warning": 30,
-            "critical": 15
-        }
-    },
-    
-    // To-do (or remove):
-    "power-profiles-daemon": {
-      "format": "{icon}",
-      "tooltip-format": "Power profile: {profile}\nCPU driver: {cpu_driver}\nPlatform driver: {platform_driver}",
-      "tooltip": true,
-      "format-icons": {
-        "default": "",
-        "performance": "",
-        "balanced": "",
-        "power-saver": ""
-      }
-    },
-    
-    // --- Network ---------------------------------------------
-    "network": {
-        "format-ethernet": "eth <span style='italic' weight='900'>on</span>",
-        "format-wifi": "net {signalStrength}%",
-        "format-disconnected": "eth <span style='italic' weight='900'>off</span>",
-        
-        "interval": 30,
-        
-        "tooltip-format": "[ {essid} ]"
-    },
-
-    // --- Audio -----------------------------------------------
-    // (talvez fazer para microfone, o melhor seria em um menu né)
-    "pulseaudio": {
-        "scroll-step": 5,
-        "format": "vol {volume}%",
-        "format-muted": "vol <span style='italic' weight='900'>muted</span>",
-
-        "tooltip-format": "[ {desc} ]",
-
-        "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-        //"on-click": "pavucontrol", /* fazer algo aqui */
-    },
-
-    // To-do: media
-    "custom/media": {
-        "format": "{icon} {text}",
-        "return-type": "json",
-        "max-length": 40,
-        "format-icons": {
-            "spotify": "",
-            "default": "🎜"
-        },
-        "escape": true,
-        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
-        // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
-    },
-
-    // --- Night Light -----------------------------------------
-    "custom/night": {
-        "exec": "~/.config/waybar/scripts/night.sh",
-        "on-click": "~/.config/waybar/scripts/night.sh toggle",
-        "return-type": "json",
-        "signal": 9,
-        "tooltip": true
-    },
-    
-    // to-do or remove:
-    "custom/power": { // power fazer um grupo talvez para expandir com os botões, mas só no click
-        "format" : "⏻ ",
-	"tooltip": false,
-	"menu": "on-click",
-	"menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
-	"menu-actions": {
-		"shutdown": "shutdown",
-		"reboot": "reboot",
-		"suspend": "systemctl suspend",
-		"hibernate": "systemctl hibernate"
-	}
     }
 }
 

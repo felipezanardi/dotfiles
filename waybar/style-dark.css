@@ -27,7 +27,7 @@
     font-weight: bold;
     font-size: 12px;
 
-    /*border: none;*/
+    /*border: none;*/   /* acho que não altera nada */
     padding: 0px;
     border-radius: 0px;
 }
@@ -48,10 +48,6 @@ window#waybar {
 
 .modules-right {
     margin-right: 2px;
-}
-
-#workspaces {
-    margin: 0px; /* cpa redundante pode tirar, mas só ver isso quando acabar */
 }
 
 #workspaces button {
@@ -96,6 +92,7 @@ window#waybar {
 #cpu,
 #memory,
 #custom-night,
+#mpris,
 #custom-clock,
 #tray-drawer,
 #bluetooth,
@@ -118,7 +115,7 @@ window#waybar {
 #custom-separator2,
 #custom-separator {
     color: @tx3;
-    padding: 0px 2px 0px; /* testando ainda se uso 2 2 0 (quase ctz que não vou mudar) */
+    padding: 0px 2px;
     font-size: 14px;
 }
 
@@ -146,3 +143,6 @@ window#waybar {
     color: @bl;
 }
 
+#mpris.paused {
+    color: @tx3;
+}

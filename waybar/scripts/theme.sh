@@ -4,7 +4,7 @@ TEMA_ATUAL=$(gsettings get org.gnome.desktop.interface color-scheme)
 
 if [ "$1" = "toggle" ]; then
 
-    # Animação crossfade do niri, remover caso utilize outro compositor
+    # Animação crossfade do niri, remover caso utilize outro compositor (opcional)
     [ -n "$NIRI_SOCKET" ] && niri msg action do-screen-transition
 
     if [ "$TEMA_ATUAL" = "'prefer-dark'" ]; then
